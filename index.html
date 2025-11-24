@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSesame AI Evolution - Vision Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+            grid-auto-rows: auto;
+        }
+        
+        .frame {
+            border: 3px solid #d1d5db;
+            border-radius: 12px;
+            padding: 25px;
+            background: #fafafa;
+            position: relative;
+            min-height: 200px;
+        }
+        
+        .frame-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .frame-1 { 
+            grid-column: 1 / 2; 
+            grid-row: 1 / 2; 
+        }
+        .frame-2 { 
+            grid-column: 2 / 4; 
+            grid-row: 1 / 2; 
+        }
+        .frame-3 { 
+            grid-column: 1 / 4; 
+            grid-row: 2 / 3; 
+        }
+        .frame-4 { 
+            grid-column: 1 / 2; 
+            grid-row: 3 / 4; 
+        }
+        .frame-5 { 
+            grid-column: 2 / 3; 
+            grid-row: 3 / 4; 
+        }
+        .frame-6 { 
+            grid-column: 3 / 4; 
+            grid-row: 3 / 4; 
+        }
+        
+        /* Frame 1 Styles */
+        .title-block {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+        }
+        
+        .title-block h1 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+        
+        .title-block .subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .description-block {
+            background: #e5e7eb;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #9ca3af;
+            text-align: center;
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.7;
+        }
+        
+        /* Frame 2 Styles */
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .block {
+            background: #e5e7eb;
+            padding: 25px 20px;
+            border-radius: 10px;
+            border: 2px solid #9ca3af;
+            text-align: center;
+        }
+        
+        .block h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .block p {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        
+        .summary-text {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        /* Frame 3 Styles */
+        .timeline-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-item {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 12px;
+            border: 2px solid #0f766e;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
+        }
+        
+        .timeline-item h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .timeline-item ul {
+            list-style: none;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        
+        .timeline-item ul li {
+            margin-bottom: 5px;
+        }
+        
+        .timeline-visual {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0 20px 0;
+            position: relative;
+            margin-top: 20px;
+        }
+        
+        .timeline-visual::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 3px;
+            background: linear-gradient(to right, #0d9488, #14b8a6);
+            z-index: 0;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: #0d9488;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.5);
+        }
+        
+        .timeline-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .timeline-labels span {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .evolution-text {
+            text-align: center;
+            font-size: 15px;
+            color: #4b5563;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+        
+        /* Frame 4 Styles */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-block {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 10px;
+            border: 2px solid #0f766e;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
+        }
+        
+        .feature-block h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .feature-block p {
+            font-size: 13px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .feature-summary {
+            background: #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #9ca3af;
+            text-align: center;
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.7;
+        }
+        
+        /* Frame 5 Styles */
+        .role-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .center-circle {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            border: 3px solid #7c3aed;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.4);
+            line-height: 1.4;
+        }
+        
+        .sticky-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+        
+        .sticky-note {
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            padding: 18px;
+            border-radius: 8px;
+            border: 2px solid #7c3aed;
+            font-size: 13px;
+            line-height: 1.6;
+            color: white;
+            box-shadow: 0 6px 15px rgba(167, 139, 250, 0.3);
+        }
+        
+        .role-statement {
+            background: #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #9ca3af;
+            text-align: center;
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+        
+        /* Frame 6 Styles */
+        .vision-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .center-vision {
+            background: linear-gradient(135deg, #f6c177 0%, #fbbf24 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border: 3px solid #d97706;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            box-shadow: 0 10px 30px rgba(246, 193, 119, 0.4);
+            line-height: 1.4;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .impact-node {
+            background: linear-gradient(135deg, #f6c177 0%, #fbbf24 100%);
+            padding: 18px;
+            border-radius: 8px;
+            border: 2px solid #d97706;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+            box-shadow: 0 6px 15px rgba(246, 193, 119, 0.3);
+        }
+        
+        .vision-summary {
+            background: #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #9ca3af;
+            text-align: center;
+            font-size: 15px;
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .board-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .frame-1 { 
+                grid-column: 1 / 2; 
+                grid-row: 1 / 2; 
+            }
+            .frame-2 { 
+                grid-column: 2 / 3; 
+                grid-row: 1 / 2; 
+            }
+            .frame-3 { 
+                grid-column: 1 / 3; 
+                grid-row: 2 / 3; 
+            }
+            .frame-4 { 
+                grid-column: 1 / 2; 
+                grid-row: 3 / 4; 
+            }
+            .frame-5 { 
+                grid-column: 2 / 3; 
+                grid-row: 3 / 4; 
+            }
+            .frame-6 { 
+                grid-column: 1 / 3; 
+                grid-row: 4 / 5; 
+            }
+            
+            .timeline-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .board-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .frame-1, .frame-2, .frame-3, .frame-4, .frame-5, .frame-6 {
+                grid-column: 1 / 2 !important;
+            }
+            
+            .timeline-container,
+            .grid-2x2,
+            .features-grid,
+            .sticky-grid,
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="board-grid">
+            
+            <!-- FRAME 1: Title & Purpose -->
+            <div class="frame frame-1">
+                <div class="frame-label">Frame 1: Title & Purpose</div>
+                <div class="title-block">
+                    <h1>How OpenSesame Can Evolve with AI Over the Next 5 Years</h1>
+                    <div class="subtitle">🤖 A creative exploration 📚</div>
+                </div>
+                <div class="description-block">
+                    This board visualizes how OpenSesame can leverage artificial intelligence to transform corporate learning into a more adaptive, personalized, and impactful experience while aligning with long-term vision in learning technology.
+                </div>
+            </div>
+            
+            <!-- FRAME 2: Current State -->
+            <div class="frame frame-2">
+                <div class="frame-label">Frame 2: Current State of OpenSesame</div>
+                <div class="grid-2x2">
+                    <div class="block">
+                        <h3>Extensive Course Library</h3>
+                        <p>Large content ecosystem serving diverse industries and roles.</p>
+                    </div>
+                    <div class="block">
+                        <h3>Human-Curated Learning Paths</h3>
+                        <p>Learning paths designed by administrators based on job roles.</p>
+                    </div>
+                    <div class="block">
+                        <h3>Static Recommendations</h3>
+                        <p>Course suggestions based on role rather than real-time behavior.</p>
+                    </div>
+                    <div class="block">
+                        <h3>Reactive Learning</h3>
+                        <p>Training occurs after skill gaps already appear.</p>
+                    </div>
+                </div>
+                <div class="summary-text">
+                    Employee → Course → Outcome<br>
+                    <small>(Limited personalization)</small>
+                </div>
+            </div>
+            
+            <!-- FRAME 3: AI Roadmap -->
+            <div class="frame frame-3">
+                <div class="frame-label">Frame 3: AI Evolution Roadmap (5-Year Timeline)</div>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <h3>YEAR 1-2</h3>
+                        <h4>Intelligent Personalization</h4>
+                        <ul>
+                            <li>• Behavior-based content suggestions</li>
+                            <li>• Adaptive learning paths</li>
+                            <li>• Real-time performance analysis</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>YEAR 2-3</h3>
+                        <h4>Predictive Skill Development</h4>
+                        <ul>
+                            <li>• Forecasted skill needs</li>
+                            <li>• Career-aligned learning suggestions</li>
+                            <li>• Proactive improvement nudges</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>YEAR 3-4</h3>
+                        <h4>Real-Time Learning Assistant</h4>
+                        <ul>
+                            <li>• AI-guided microlearning</li>
+                            <li>• Live feedback system</li>
+                            <li>• Conversational learning UI</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>YEAR 4-5</h3>
+                        <h4>Fully Adaptive Ecosystem</h4>
+                        <ul>
+                            <li>• Automated skill assessments</li>
+                            <li>• Dynamic content generation</li>
+                            <li>• Personalized career paths</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-visual">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-labels">
+                    <span>Year 1</span>
+                    <span>Year 2</span>
+                    <span>Year 3</span>
+                    <span>Year 5</span>
+                </div>
+                <div class="evolution-text">
+                    Evolution towards complete personalization
+                </div>
+            </div>
+            
+            <!-- FRAME 4: Key AI Features -->
+            <div class="frame frame-4">
+                <div class="frame-label">Frame 4: Key AI Features</div>
+                <div class="features-grid">
+                    <div class="feature-block">
+                        <h3>🔍 AI Skill Gap Analyzer</h3>
+                        <p>Analyzes employee performance data to identify missing competencies and generate customized skill-building pathways.</p>
+                    </div>
+                    <div class="feature-block">
+                        <h3>🧠 Smart Learning Coach</h3>
+                        <p>An AI assistant that offers reminders, guidance, and motivation in real time.</p>
+                    </div>
+                    <div class="feature-block">
+                        <h3>📊 Dynamic Progress Intelligence</h3>
+                        <p>Live insight dashboard displaying engagement, mastery, and growth trajectory.</p>
+                    </div>
+                    <div class="feature-block">
+                        <h3>🧩 Adaptive Course Builder</h3>
+                        <p>AI-powered content creation based on company needs and team performance data.</p>
+                    </div>
+                </div>
+                <div class="feature-summary">
+                    No two learning journeys are the same. AI customizes every aspect based on individual strengths and objectives.
+                </div>
+            </div>
+            
+            <!-- FRAME 5: My Role -->
+            <div class="frame frame-5">
+                <div class="frame-label">Frame 5: My Role in This Future</div>
+                <div class="role-container">
+                    <div class="center-circle">
+                        My Role at<br>OpenSesame
+                    </div>
+                    <div class="sticky-grid">
+                        <div class="sticky-note">
+                            I want to build adaptive systems that personalize learning experiences
+                        </div>
+                        <div class="sticky-note">
+                            I bring software engineering mindset focused on usability and scale
+                        </div>
+                        <div class="sticky-note">
+                            I'm passionate about AI-driven workforce growth
+                        </div>
+                        <div class="sticky-note">
+                            I aim to create tools that empower continuous learning
+                        </div>
+                    </div>
+                    <div class="role-statement">
+                        I envision contributing to OpenSesame by designing scalable, human-centered AI systems that align learning with real-world goals and evolving workforce demands.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FRAME 6: Big Impact Vision -->
+            <div class="frame frame-6">
+                <div class="frame-label">Frame 6: The Big Impact Vision</div>
+                <div class="vision-container">
+                    <div class="center-vision">
+                        A World Where Learning<br>Adapts to the Individual
+                    </div>
+                    <div class="impact-grid">
+                        <div class="impact-node">Continuous growth culture</div>
+                        <div class="impact-node">Reduced skill gaps</div>
+                        <div class="impact-node">Empowered employees</div>
+                        <div class="impact-node">Agile workforce</div>
+                        <div class="impact-node">AI + human collaboration</div>
+                        <div class="impact-node">Personalized career paths</div>
+                    </div>
+                    <div class="vision-summary">
+                        Learning systems that grow with people, not just train them
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>
